@@ -1,0 +1,131 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Defaut Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Helper Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'Moh.gto84@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 3. Schema & Type Validation Blueprint Helpers
+    function isValidScenario(data) {
+      return data.id is int &&
+             data.groupNum is int &&
+             data.title is string && data.title.size() <= 200 &&
+             data.word is string && data.word.size() <= 50 &&
+             data.code is string && data.code.size() <= 100 &&
+             data.description is string && data.description.size() <= 10000 &&
+             data.mission is string && data.mission.size() <= 5000 &&
+             data.cohort is string && data.cohort.size() <= 50;
+    }
+
+    function isValidExperience(data) {
+      return data.id is int &&
+             data.title is string && data.title.size() <= 200 &&
+             data.author is string && data.author.size() <= 100 &&
+             data.role is string && data.role.size() <= 100 &&
+             data.description is string && data.description.size() <= 10000 &&
+             data.cohort is string && data.cohort.size() <= 50;
+    }
+
+    function isValidGroup(data) {
+      return data.id is int &&
+             data.name is string && data.name.size() <= 100 &&
+             data.isSubmitted is bool &&
+             data.participantsCount is int &&
+             data.interactionScore is int &&
+             data.code is string && data.code.size() <= 100;
+    }
+
+    function isValidSystemState(data) {
+      return data.id is string &&
+             data.isAnalyzed is bool &&
+             data.isMerged is bool &&
+             data.currentStepIndex is int;
+    }
+
+    // 4. Collection-Specific Path Access Guards
+
+    // Admins metadata collection
+    match /admins/{uid} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Scenarios collection (Leadership card decks)
+    match /scenarios/{scenarioId} {
+      allow read: if true; // Public can view cards
+      allow create: if isEmailVerified() && isValidScenario(incoming()) && (
+        isAdmin() || (!(incoming().cohort.includes("25") || incoming().cohort.includes("٢٥")))
+      );
+      allow update: if isEmailVerified() && isValidScenario(incoming()) && (
+        isAdmin() || (
+          // Protect archival cohort 25 from non-administrative alterations
+          !(existing().cohort.includes("25") || existing().cohort.includes("٢٥")) &&
+          !(incoming().cohort.includes("25") || incoming().cohort.includes("٢٥"))
+        )
+      );
+      allow delete: if isEmailVerified() && (
+        isAdmin() || (!(existing().cohort.includes("25") || existing().cohort.includes("٢٥")))
+      );
+    }
+
+    // Experiences collection (Our Legacy museum stories)
+    match /experiences/{experienceId} {
+      allow read: if true; // Public can view museum showcase
+      allow create: if isEmailVerified() && isValidExperience(incoming()) && (
+        isAdmin() || (!(incoming().cohort.includes("25") || incoming().cohort.includes("٢٥")))
+      );
+      allow update: if isEmailVerified() && isValidExperience(incoming()) && (
+        isAdmin() || (
+          // Protect archival cohort 25 stories from standard edits
+          !(existing().cohort.includes("25") || existing().cohort.includes("٢٥")) &&
+          !(incoming().cohort.includes("25") || incoming().cohort.includes("٢٥"))
+        )
+      );
+      allow delete: if isEmailVerified() && (
+        isAdmin() || (!(existing().cohort.includes("25") || existing().cohort.includes("٢٥")))
+      );
+    }
+
+    // Groups live gears synchronization docs
+    match /groups/{groupId} {
+      allow read: if true;
+      allow write: if isSignedIn() && (incoming() == null || isValidGroup(incoming()));
+    }
+
+    // Central activity parameters
+    match /system_state/{stateId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+  }
+}

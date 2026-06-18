@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "Scenario": {
+      "title": "Scenario",
+      "description": "Leadership training scenario card representing pedagogical challenges and values",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "Unique auto-incrementing ID" },
+        "groupNum": { "type": "number", "description": "Associated group number" },
+        "title": { "type": "string", "description": "Title of the scenario" },
+        "cardImage": { "type": "string", "description": "Hero card image URL" },
+        "videoUrl": { "type": "string", "description": "Uploaded video media URL" },
+        "docUrl": { "type": "string", "description": "Attached documents URL" },
+        "word": { "type": "string", "description": "Pedagogical value keyword" },
+        "description": { "type": "string", "description": "Description of the challenge" },
+        "mission": { "type": "string", "description": "Specific user mission details" },
+        "code": { "type": "string", "description": "The secret code to unlock this scenario" },
+        "cohort": { "type": "string", "description": "Organization cohort label (e.g., دفعة 25)" },
+        "teacherName": { "type": "string", "description": "Associated instructor name" },
+        "galleryImages": { "type": "array", "description": "List of URLs for the gallery carousel" },
+        "notes": { "type": "string", "description": "Administrative scenario notes" },
+        "comments": { "type": "array", "description": "Discussion comments text" }
+      },
+      "required": ["id", "groupNum", "title", "word", "code", "description", "mission", "cohort"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Educational story reflecting real-world school initiatives (بصمتنا)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "Unique auto-incrementing ID" },
+        "title": { "type": "string", "description": "Headline of the impact story" },
+        "cohort": { "type": "string", "description": "Cohort term" },
+        "date": { "type": "string", "format": "date", "description": "Creation date" },
+        "description": { "type": "string", "description": "Initial challenge context" },
+        "author": { "type": "string", "description": "Name of the contributing Fellow" },
+        "role": { "type": "string", "description": "Fellow specialty role" },
+        "imageUrl": { "type": "string", "description": "Main showcase image media URL" },
+        "videoUrl": { "type": "string", "description": "Active uploaded video URL" },
+        "docUrl": { "type": "string", "description": "Supporting PDF/document attachment URL" },
+        "impact": { "type": "string", "description": "Measurable results and pedagogical outcomes" },
+        "collaboration": { "type": "string", "description": "Collaboration with school staff and community" }
+      },
+      "required": ["id", "title", "cohort", "author", "role", "description"]
+    },
+    "Group": {
+      "title": "GroupState",
+      "description": "Cohort values group state tracker",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "Active group ID" },
+        "name": { "type": "string", "description": "English group name" },
+        "word": { "type": "string", "description": "Value word currently unlocked" },
+        "color": { "type": "string", "description": "Theme color hex" },
+        "textColor": { "type": "string", "description": "Tailwind text color class" },
+        "glowColor": { "type": "string", "description": "Tailwind glow shadow class" },
+        "isSubmitted": { "type": "boolean", "description": "Whether the group unlocked their gear" },
+        "participantsCount": { "type": "number", "description": "Participant team size" },
+        "interactionScore": { "type": "number", "description": "Engagement level score (0-100)" },
+        "code": { "type": "string", "description": "Activation password" },
+        "desc": { "type": "string", "description": "Pedagogical description of value" },
+        "mission": { "type": "string", "description": "Active assignment directions" },
+        "answer": { "type": "string", "description": "Standard code response keyword" }
+      },
+      "required": ["id", "name", "isSubmitted", "participantsCount", "interactionScore", "code"]
+    },
+    "SystemState": {
+      "title": "SystemState",
+      "description": "Global activity control deck parameters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Constant ID 'main'" },
+        "isAnalyzed": { "type": "boolean", "description": "Analysis action state" },
+        "analysisFailed": { "type": "boolean", "description": "Error logic analyzer trigger" },
+        "isMerged": { "type": "boolean", "description": "Whether central value hub gears are locked" },
+        "currentStepIndex": { "type": "number", "description": "Cinematic visual timeline index" },
+        "mergeProgress": { "type": "number", "description": "Gears synchronization progress percentage" },
+        "totalParticipants": { "type": "number", "description": "Total count of active educators" },
+        "overallEngagement": { "type": "number", "description": "Global aggregate score" },
+        "interactionLevel": { "type": "string", "description": "High-level interactive metric label" },
+        "isReset": { "type": "boolean", "description": "Reset tracker" },
+        "exchanges": { "type": "array", "description": "Knowledge network mappings list" }
+      },
+      "required": ["id", "isAnalyzed", "isMerged", "currentStepIndex", "totalParticipants", "overallEngagement", "interactionLevel"]
+    }
+  },
+  "firestore": {
+    "/scenarios/{scenarioId}": {
+      "schema": "Scenario",
+      "description": "Pedagogical scenarios collection"
+    },
+    "/experiences/{experienceId}": {
+      "schema": "Experience",
+      "description": "Reflections showcase collection"
+    },
+    "/groups/{groupId}": {
+      "schema": "Group",
+      "description": "Group live gears trackers"
+    },
+    "/system_state/{stateId}": {
+      "schema": "SystemState",
+      "description": "Central visual state collection"
+    }
+  }
+}

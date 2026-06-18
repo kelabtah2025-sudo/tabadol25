@@ -1,0 +1,8 @@
+{
+  "name": ".. تبادل الخبرات",
+  "description": "منصة كفاءة التعاون القيادي التفاعلية لبرنامج علّم لأجل قطر - تجربة تفاعلية مستقبلية متطورة تدمج التروس القيادية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

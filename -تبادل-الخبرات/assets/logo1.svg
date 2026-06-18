@@ -1,0 +1,18 @@
+<svg id="Group_317" data-name="Group 317" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="267.973" height="50.55" viewBox="0 0 267.973 50.55">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_675" data-name="Rectangle 675" width="267.973" height="50.55" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g id="Group_308" data-name="Group 308" transform="translate(0 0)" clip-path="url(#clip-path)">
+    <path id="Path_194" data-name="Path 194" d="M111.013,10.307h7.409v2.53a11.54,11.54,0,0,1,8.108-3.154c5.581,0,10.016,4.125,10.016,10.6V37.071h-7.828V22.358c0-3.606-1.756-5.748-4.939-5.748-3.088,0-4.942,2.018-4.942,5.748V37.071h-7.823Z" transform="translate(-6.067 -0.529)" fill="#fff" fill-rule="evenodd"/>
+    <path id="Path_195" data-name="Path 195" d="M197.578,23.687a6.607,6.607,0,1,1,13.212,0,6.607,6.607,0,1,1-13.212,0m-7.725,0a14.283,14.283,0,1,0,14.28-14,14.012,14.012,0,0,0-14.28,14" transform="translate(-10.376 -0.529)" fill="#fff" fill-rule="evenodd"/>
+    <path id="Path_196" data-name="Path 196" d="M83.9,23.691a6.608,6.608,0,1,1,13.214,0,6.608,6.608,0,1,1-13.214,0m-7.725,0a14.284,14.284,0,1,0,14.281-14,14.013,14.013,0,0,0-14.281,14" transform="translate(-4.163 -0.529)" fill="#fff" fill-rule="evenodd"/>
+    <path id="Path_197" data-name="Path 197" d="M260.212,9.778h7.932V36.541h-7.932Zm0-9.778h7.932V6.811h-7.932Z" transform="translate(-14.221 0)" fill="#fff" fill-rule="evenodd"/>
+    <rect id="Rectangle_674" data-name="Rectangle 674" width="7.935" height="36.541" transform="translate(260.038)" fill="#fff"/>
+    <path id="Path_198" data-name="Path 198" d="M245.629,23.142a6.7,6.7,0,1,1-6.676-6.682,6.551,6.551,0,0,1,6.676,6.682m-13.193,13.4.081-2.058a12.016,12.016,0,0,0,8.137,2.672c6.751,0,13.01-6.047,13.01-13.994S247.787,9.157,240.745,9.157c-5.384,0-7.846,2.467-8.227,2.743V0h-7.606V36.541Z" transform="translate(-12.292 0)" fill="#fff" fill-rule="evenodd"/>
+    <path id="Path_199" data-name="Path 199" d="M27.382,36.728,39.86,21.11,28.819,9.964H39.781l4.893,5.047,9.01-11.6h9.188l-13.2,16.621,5.136,5.158L66.677,9.964h9.208L59.835,30.244,80.216,50.736H69.1L54.92,36.307l-7.534,9.765H38.179L49.945,31.334,44.8,26.13l-8.244,10.6Z" transform="translate(-1.496 -0.187)" fill="#fff" fill-rule="evenodd"/>
+    <path id="Path_200" data-name="Path 200" d="M0,0H24.066V6.807H8.186v7.575H23.351v6.61H8.186v8.731h15.88v6.818H0Z" transform="translate(0 0)" fill="#fff" fill-rule="evenodd"/>
+    <path id="Path_201" data-name="Path 201" d="M144.646,0h12.938l6.109,26.672h.275L170.228,0H182.8V36.541h-7.7V8.951h-.351l-6.781,27.591h-8.647L152.7,8.951h-.35V36.541h-7.7Z" transform="translate(-7.905 0)" fill="#fff" fill-rule="evenodd"/>
+  </g>
+</svg>
